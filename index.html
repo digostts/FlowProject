@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="FlowProject: organize projetos, demandas e prioridades em um único espaço de trabalho.">
+  <title>FlowProject | Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="FlowProject início" data-nav="dashboard">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">flow<span>project</span></span>
+      </a>
+
+      <div class="workspace-switcher">
+        <div class="workspace-icon">FP</div>
+        <div class="workspace-copy"><strong>Meu workspace</strong><small>Espaço pessoal</small></div>
+        <span class="chevron">⌄</span>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-nav="dashboard"><span class="nav-icon">◫</span>Visão geral</button>
+        <button class="nav-item" data-nav="projects"><span class="nav-icon">▦</span>Projetos<span class="nav-count" id="navProjectCount">0</span></button>
+        <button class="nav-item" data-nav="tasks"><span class="nav-icon">☷</span>Demandas<span class="nav-count" id="navTaskCount">0</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <div class="tip-icon">✦</div>
+          <strong>Um fluxo mais claro.</strong>
+          <p>Organize as entregas, acompanhe o progresso e mantenha as prioridades visíveis.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">DT</div>
+          <div class="profile-copy"><strong>Meu perfil</strong><small>Administrador</small></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span>flow<span>project</span></div>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Visão geral</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" id="exportButton" title="Exportar backup" aria-label="Exportar backup">↓</button>
+          <button class="icon-button" id="importButton" title="Importar backup" aria-label="Importar backup">↑</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+          <span class="top-divider"></span>
+          <button class="button button-primary button-small" data-action="new-task"><span>＋</span> Nova demanda</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow" id="pageEyebrow">SEU ESPAÇO DE TRABALHO</div>
+            <h1 id="pageTitle">Visão geral</h1>
+            <p id="pageSubtitle">Acompanhe o que está acontecendo nos seus projetos.</p>
+          </div>
+          <div class="date-pill"><span class="date-dot"></span><span id="todayLabel"></span></div>
+        </section>
+
+        <section class="view-section active" id="dashboardView" aria-label="Visão geral">
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="dashboard-grid">
+            <section class="panel projects-panel">
+              <div class="panel-heading">
+                <div><h2>Projetos em andamento</h2><p>Uma visão rápida do progresso</p></div>
+                <button class="text-button" data-nav="projects">Ver todos <span>→</span></button>
+              </div>
+              <div id="dashboardProjects" class="dashboard-project-list"></div>
+            </section>
+            <section class="panel priorities-panel">
+              <div class="panel-heading">
+                <div><h2>Demandas por prioridade</h2><p>Onde sua atenção faz diferença</p></div>
+              </div>
+              <div id="prioritySummary" class="priority-summary"></div>
+              <div class="priority-footnote"><span class="pulse-dot"></span>Demandas abertas no workspace</div>
+            </section>
+            <section class="panel upcoming-panel">
+              <div class="panel-heading">
+                <div><h2>Próximos prazos</h2><p>Entregas que estão chegando</p></div>
+                <button class="text-button" data-nav="tasks">Ver demandas <span>→</span></button>
+              </div>
+              <div id="upcomingTasks" class="upcoming-list"></div>
+            </section>
+            <section class="panel activity-panel">
+              <div class="panel-heading">
+                <div><h2>Resumo do fluxo</h2><p>Distribuição das demandas por etapa</p></div>
+              </div>
+              <div id="flowSummary" class="flow-summary"></div>
+            </section>
+          </div>
+          <div class="dashboard-footer"><span class="footer-sparkle">✦</span><span>Pequenos avanços também movem grandes projetos.</span><span class="footer-line"></span><span class="footer-muted">FlowProject Workspace</span></div>
+        </section>
+
+        <section class="view-section" id="projectsView" aria-label="Projetos">
+          <div class="section-toolbar">
+            <div class="toolbar-copy"><strong id="projectsResultCount">Todos os projetos</strong><span>Gerencie escopo, responsáveis e andamento.</span></div>
+            <button class="button button-primary" data-action="new-project"><span>＋</span> Novo projeto</button>
+          </div>
+          <div class="filter-bar">
+            <label class="search-field"><span>⌕</span><input id="projectSearch" type="search" placeholder="Buscar projeto..." autocomplete="off"></label>
+            <select id="projectStatusFilter" class="filter-select" aria-label="Filtrar por status">
+              <option value="">Todos os status</option><option>Ativo</option><option>Pausado</option><option>Concluído</option>
+            </select>
+            <select id="projectTypeFilter" class="filter-select" aria-label="Filtrar por área">
+              <option value="">Todas as áreas</option><option>Business Intelligence</option><option>Análise de Dados</option><option>Ciência de Dados</option><option>Desenvolvimento</option><option>Automação</option><option>Outro</option>
+            </select>
+          </div>
+          <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+
+        <section class="view-section" id="tasksView" aria-label="Demandas">
+          <div class="section-toolbar">
+            <div class="toolbar-copy"><strong id="tasksResultCount">Todas as demandas</strong><span>Organize o trabalho e acompanhe cada entrega.</span></div>
+            <button class="button button-primary" data-action="new-task"><span>＋</span> Nova demanda</button>
+          </div>
+          <div class="filter-bar task-filter-bar">
+            <label class="search-field"><span>⌕</span><input id="taskSearch" type="search" placeholder="Buscar demanda..." autocomplete="off"></label>
+            <select id="taskProjectFilter" class="filter-select" aria-label="Filtrar por projeto"><option value="">Todos os projetos</option></select>
+            <select id="taskPriorityFilter" class="filter-select" aria-label="Filtrar por prioridade"><option value="">Todas as prioridades</option><option>Crítica</option><option>Alta</option><option>Média</option><option>Baixa</option></select>
+            <select id="taskStatusFilter" class="filter-select" aria-label="Filtrar por status"><option value="">Todos os status</option><option>Backlog</option><option>A fazer</option><option>Em andamento</option><option>Em revisão</option><option>Concluído</option></select>
+            <div class="view-switch" aria-label="Tipo de visualização">
+              <button class="view-switch-button active" data-task-mode="board" title="Quadro Kanban">▥</button>
+              <button class="view-switch-button" data-task-mode="list" title="Lista">☷</button>
+            </div>
+          </div>
+          <div id="kanbanBoard" class="kanban-board"></div>
+          <div id="taskList" class="task-list-wrap" hidden></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <div><div class="modal-kicker">FLOWPROJECT</div><h2 id="modalTitle">Novo cadastro</h2><p id="modalDescription">Preencha os dados abaixo.</p></div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Fechar">×</button>
+      </div>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
