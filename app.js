@@ -373,8 +373,8 @@
     if (action === "delete-project") deleteProject(id);
     if (action === "delete-task") deleteTask(id);
     if (action === "project-demands") {
-      $("#taskProjectFilter").value = id;
       setView("tasks");
+      populateTaskProjectFilter();
       $("#taskProjectFilter").value = id;
       renderTasks();
     }
