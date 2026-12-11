@@ -74,7 +74,7 @@
   }
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
-      return {"&":"&amp;","<":"&lt;",">":"&gt;","""":"&quot;","'":"&#39;"}[char];
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;"})[char] || (char === String.fromCharCode(34) ? "&quot;" : "&#39;");
     });
   }
   function initials(name) {
@@ -212,7 +212,7 @@
     const delta = dateDiff(task.dueDate);
     const dueClass = delta !== null && delta < 0 && task.status !== "Concluído" ? "overdue" : "";
     const dueText = !task.dueDate ? "Sem prazo" : delta < 0 && task.status !== "Concluído" ? "Atrasada · " + formatDate(task.dueDate) : delta === 0 ? "Hoje" : formatDate(task.dueDate);
-    return '<article class="task-card" draggable="true" data-task-card="' + task.id + '" data-id="' + task.id + '"><p class="task-card-title">' + escapeHtml(task.title) + '</p>' + (task.description ? '<p class="task-card-description">' + escapeHtml(task.description) + '</p>' : '') + '<span class="task-card-project">' + escapeHtml(project ? project.name : "Sem projeto") + '</span><div class="task-card-bottom"><span class="priority-pill ' + taskPriorityClass(task.priority) + '">' + escapeHtml(task.priority) + '</span><span class="task-due ' + dueClass + '">' + dueText + '</span><span class="task-assignee" title="' + escapeHtml(task.assignee || "Sem responsável") + '">' + escapeHtml(initials(task.assignee)) + '</span></div></article>';
+    return '<article class="task-card" draggable="true" data-task-card="' + task.id + '" data-action="edit-task" data-id="' + task.id + '"><p class="task-card-title">' + escapeHtml(task.title) + '</p>' + (task.description ? '<p class="task-card-description">' + escapeHtml(task.description) + '</p>' : '') + '<span class="task-card-project">' + escapeHtml(project ? project.name : "Sem projeto") + '</span><div class="task-card-bottom"><span class="priority-pill ' + taskPriorityClass(task.priority) + '">' + escapeHtml(task.priority) + '</span><span class="task-due ' + dueClass + '">' + dueText + '</span><span class="task-assignee" title="' + escapeHtml(task.assignee || "Sem responsável") + '">' + escapeHtml(initials(task.assignee)) + '</span></div></article>';
   }
   function renderTasks() {
     populateTaskProjectFilter();
